@@ -1,4 +1,3 @@
-// Smooth Scroll for internal links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener("click", function(e) {
     e.preventDefault();
@@ -8,7 +7,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Back to Top Button
 const backToTop = document.createElement("button");
 backToTop.id = "backToTop";
 backToTop.innerText = "⬆ Top";
