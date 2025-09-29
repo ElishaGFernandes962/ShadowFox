@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My IPL Team</title>
+  <style>
+    body {
+      margin: 0; padding-top: 70px;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 70px; background: #1e3d7a; color: #fff;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; z-index: 1000;
+      box-shadow: 0 2px 8px rgba(30,61,122,0.3);
+    }
+    nav {
+      display: flex; gap: 20px; font-weight: 600;
+      margin-top: 5px;
+    }
+    nav a {
+      color: #fff; padding: 6px 10px; border-radius: 6px;
+      background: rgba(255 255 255 / 0.1);
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+    nav a:hover {
+      background: #f9a825; color: #1e3d7a;
+    }
+    section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 15px;
+      scroll-margin-top: 80px;
+    }
+    h2 {
+      color: #1e3d7a;
+      border-bottom: 3px solid #f9a825;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+    img.banner {
+      width: 100%; border-radius: 10px; margin-bottom: 25px;
+      box-shadow: 0 6px 18px rgba(30,61,122,0.3);
+    }
+    #players {
+      display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
+    }
+    .player-card {
+      background: #fff; padding: 15px; border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(30,61,122,0.15);
+      text-align: center; width: 200px;
+      transition: transform 0.3s;
+    }
+    .player-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(30,61,122,0.25);
+    }
+    .player-card img {
+      width: 150px; height: 150px; object-fit: cover;
+      border-radius: 50%; margin-bottom: 12px;
+      border: 3px solid #f9a825;
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin-bottom: 30px;
+      box-shadow: 0 6px 18px rgba(30,61,122,0.15);
+      border-radius: 12px; overflow: hidden;
+    }
+    th, td {
+      padding: 12px 18px; text-align: center; font-weight: 600;
+      background: #fff; border-bottom: 1px solid #ddd; color: #1e3d7a;
+    }
+    th {
+      background: #f9a825; color: #fff; text-transform: uppercase;
+    }
+    ul {
+      list-style: none; padding: 0; max-width: 400px; margin: 0 auto;
+      color: #444; font-weight: 600;
+    }
+    ul li {
+      background: #fff; margin-bottom: 12px; padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(30,61,122,0.1);
+    }
+    #fanclub form {
+      max-width: 400px; margin: 0 auto 40px;
+      background: #fff; padding: 20px;
+      border-radius: 10px; box-shadow: 0 6px 20px rgba(30,61,122,0.15);
+      display: flex; flex-direction: column; gap: 15px;
+    }
+    input[type=text], input[type=email] {
+      padding: 12px; font-size: 1rem;
+      border: 2px solid #ccc; border-radius: 8px;
+      outline-offset: 2px; transition: border-color 0.3s;
+    }
+    input[type=text]:focus, input[type=email]:focus {
+      border-color: #f9a825;
+      background-color: #fff9e6;
+      outline-color: #f9a825;
+    }
+    button {
+      background: #f9a825; border: none; padding: 14px 0;
+      font-weight: 700; font-size: 1.1rem; border-radius: 12px;
+      cursor: pointer; color: #1e3d7a;
+      box-shadow: 0 6px 15px rgba(249,168,37,0.5);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    button:hover {
+      background: #c17900; color: #fff;
+    }
+    #fanWall p {
+      background: #fff; padding: 15px 20px; border-radius: 10px;
+      max-width: 400px; margin: 10px auto;
+      box-shadow: 0 6px 15px rgba(30,61,122,0.15);
+      font-weight: 700; color: #1e3d7a;
+      user-select: none;
+    }
+    #history div {
+      background: #fff; max-width: 400px; margin: 10px auto;
+      padding: 15px 20px; border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(30,61,122,0.15);
+      font-weight: 600; color: #444;
+      font-size: 1.1rem;
+    }
+    @media (max-width: 768px) {
+      #players { justify-content: center; }
+      .player-card { width: 90%; max-width: 300px; }
+      table, ul, #fanclub form, #fanWall p, #history div {
+        max-width: 90%;
+        margin-left: auto; margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>My IPL Team Website</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#players">Players</a>
+    <a href="#matches">Match Center</a>
+    <a href="#fanclub">Fan Club</a>
+    <a href="#history">History</a>
+  </nav>
+</header>
+
+<section id="home">
+  <h2>Welcome to My IPL Team</h2>
+  <img src="https://via.placeholder.com/800x250?text=Team+Banner" alt="Team Banner" class="banner" />
+  <p style="text-align:center; color:#555; font-size:1.1rem; margin-top:20px;">
+    Stay tuned for upcoming matches and team updates!
+  </p>
+</section>
+
+<section id="players">
+  <h2>Team Players</h2>
+  <div class="player-card">
+    <img src="https://via.placeholder.com/150?text=Player+1" alt="Player 1" />
+    <h3>Player 1</h3>
+    <p>Batsman | Runs: 450</p>
+  </div>
+  <div class="player-card">
+    <img src="https://via.placeholder.com/150?text=Player+2" alt="Player 2" />
+    <h3>Player 2</h3>
+    <p>Bowler | Wickets: 20</p>
+  </div>
+</section>
+
+<section id="matches">
+  <h2>Upcoming Matches</h2>
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Opponent</th><th>Venue</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>10 Oct 2025</td><td>CSK</td><td>Mumbai</td></tr>
+    </tbody>
+  </table>
+  <h2>Recent Results</h2>
+  <ul>
+    <li>Won vs RCB by 20 runs</li>
+    <li>Lost vs MI by 5 wickets</li>
+  </ul>
+</section>
+
+<section id="fanclub">
+  <h2>Join the Fan Club</h2>
+  <form id="fanForm">
+    <input type="text" id="fanName" placeholder="Your Name" required />
+    <input type="email" id="fanEmail" placeholder="Your Email" required />
+    <button type="submit">Join Now</button>
+  </form>
+  <h3>Fan Wall</h3>
+  <div id="fanWall"></div>
+</section>
+
+<section id="history">
+  <h2>History & Achievements</h2>
+  <div>2010 - First IPL Trophy</div>
+  <div>2015 - Reached Finals</div>
+  <div>2020 - Player X scored fastest 50</div>
+</section>
+
+<script>
+  const fanForm = document.getElementById('fanForm');
+  const fanWall = document.getElementById('fanWall');
+
+  function displayFans() {
+    const fans = JSON.parse(localStorage.getItem('fans')) || [];
+    fanWall.innerHTML = fans.map(f => `<p>${f.name}</p>`).join('');
+  }
+
+  fanForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = fanForm.fanName.value.trim();
+    const email = fanForm.fanEmail.value.trim();
+    if (!name || !email) return;
+    const fans = JSON.parse(localStorage.getItem('fans')) || [];
+    fans.push({name, email});
+    localStorage.setItem('fans', JSON.stringify(fans));
+    displayFans();
+    fanForm.reset();
+  });
+
+  window.onload = displayFans;
+</script>
+
+</body>
+</html>
